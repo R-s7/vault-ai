@@ -28,9 +28,9 @@ const itemSchema = new mongoose.Schema(
     // For links
     originalUrl: { type: String, default: null },
     // For uploaded files (local path in dev, cloud URL in prod)
-    fileName: { type: String, default: null },
-    filePath: { type: String, default: null },
-    fileUrl: { type: String, default: null },
+    storageProvider: {type: String, enum: ["local", "s3", "gcs", null], default: null,},
+    storageKey: { type: String, default: null },
+    originalName: { type: String, default: null },
     mimeType: { type: String, default: null },
     sizeBytes: { type: Number, default: 0 },
 
